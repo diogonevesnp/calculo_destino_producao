@@ -4,13 +4,13 @@
 
 ---
 
-<h2 style="color: #FF8C00;">📄 Descrição do Projeto</h2>
+## 📄 Descrição do Projeto
 
 Ferramenta desenvolvida em **Python** para automatizar os cálculos operacionais de produção e expedição industrial.
 
 > **👨‍💻 Nota do Desenvolvedor:**
 >
-> O objetivo aqui foi identificar um problema real de eficiência no meu ambiente de trabalho como <span style="color: #FFA500;"><b>Operador de Sala de Controle</b></span> e solucioná-lo através do código. Mais do que apenas uma ferramenta útil, este repositório serve como um laboratório de aprendizado, onde busco aplicar lógica de programação, estruturação de código e boas práticas para aprimorar minhas competências técnicas e consolidar meus estudos na área de desenvolvimento de software.
+> O objetivo aqui foi identificar um problema real de eficiência no meu ambiente de trabalho como **Operador de Sala de Controle** e solucioná-lo através do código. Mais do que apenas uma ferramenta útil, este repositório serve como um laboratório de aprendizado, onde busco aplicar lógica de programação, estruturação de código e boas práticas para aprimorar minhas competências técnicas e consolidar meus estudos na área de desenvolvimento de software.
 
 Esta versão (v1.0) elimina erros manuais no cálculo de embalagens, determinando a quantidade exata de material (Big Bags, Sacarias ou Granel) baseando-se no peso específico de cada batelada e na linha de produção selecionada.
 
@@ -21,7 +21,7 @@ A intenção é migrar a lógica atual para o framework **Flask**, transformando
 
 ---
 
-<h2 style="color: #FF8C00;">⚖️ Entendendo os Fatores de Cálculo</h2>
+## ⚖️ Entendendo os Fatores de Cálculo
 
 O sistema utiliza constantes específicas para calcular o peso total produzido antes de dividir pelo tamanho da embalagem. É fundamental entender a origem desses números:
 
@@ -30,7 +30,7 @@ O sistema utiliza constantes específicas para calcular o peso total produzido a
 
 ---
 
-<h2 style="color: #FF8C00;">🛠️ Tabela de Opções e Lógica Matemática</h2>
+## 🛠️ Tabela de Opções e Lógica Matemática
 
 Abaixo está detalhado como o algoritmo processa cada escolha do menu:
 
@@ -41,21 +41,25 @@ Abaixo está detalhado como o algoritmo processa cada escolha do menu:
 | `3` | **Sac Ruminantes** | 2.000 kg | `(2000 * Qtd Bateladas) / Peso da Sacaria` |
 | `4` | **Sac Aves/Suínos** | 2.000 kg | `(2000 * Qtd Bateladas) / Peso da Sacaria` |
 | `5` | **Sac Pet/Peixes** | 2.000 kg* | `(2000 * Qtd Bateladas) / Peso da Sacaria` |
-| `6` | **Exp Granel Ruminantes** | 2.000 kg | `(2000 * Qtd Bateladas) / Peso Específico` |
-| `7` | **Exp Granel Aves/Suínos** | 2.000 kg | `(2000 * Qtd Bateladas) / Peso Específico` |
-| `8` | **Exp Granel Pet/Peixes** | 1.000 kg | `(1000 * Qtd Bateladas) / Peso Específico` |
+| `6` | **Exp Granel Ruminantes** | 2.000 kg | `2000 * Qtd Bateladas` |
+| `7` | **Exp Granel Aves/Suínos** | 2.000 kg | `2000 * Qtd Bateladas` |
+| `8` | **Exp Granel Pet/Peixes** | 1.000 kg | `1000 * Qtd Bateladas` |
 | `9` | **Envase Cães** | 1.000 kg | `(1000 * Qtd Bateladas) / Peso do Pacote` |
 | `10`| **Carregamento Expedição** | N/A | `(Carga Total / Qtd Caixas) - 10 kg` |
+
+\* Na sacaria Pet/Peixes (opção 5) o cálculo usa 2.000 kg por batelada.
+
+> **Nota sobre as Opções 6 a 8:** o resultado é o peso total a expedir, em kg.
 
 > **Nota sobre a Opção 10:** O cálculo subtrai **10 kg** do resultado final de cada caixa. Essa é uma margem de segurança obrigatória para evitar o sobrepeso no caminhão e garantir conformidade com a balança.
 
 ---
 
-<h2 style="color: #FF8C00;">💻 Como Utilizar</h2>
+## 💻 Como Utilizar
 
 1.  **Execute o script:**
     ```bash
-    python calculo_destino_producao.py
+    python main.py
     ```
 2.  **Interação:**
     * Selecione a linha desejada no menu.
@@ -66,20 +70,20 @@ Abaixo está detalhado como o algoritmo processa cada escolha do menu:
 
 ---
 
-<h2 style="color: #FF8C00;">🚧 Melhorias Futuras (Roadmap)</h2>
+## 🚧 Melhorias Futuras (Roadmap)
 
 Como o projeto está em aprimoramento contínuo, as seguintes funcionalidades estão planejadas:
 
-* [ ] Adicionar validação para impedir que o usuário digite letras onde deve ser números.
+* [x] Adicionar validação para impedir que o usuário digite letras onde deve ser números.
 * [ ] Implementar um loop para que o programa não feche após um único cálculo.
 * [ ] Criar um registro (log) automático dos cálculos do dia.
 * [ ] **Desenvolvimento da Interface Web com Flask.**
 
 ---
 
-<h2 style="color: #FF8C00;">📝 Licença</h2>
+## 📝 Licença
 
-Este projeto está sob a licença MIT.
+Este projeto está sob a licença MIT. Veja o arquivo [LICENSE](LICENSE).
 
 Copyright © 2025 **Diogo Neves Nunes Paulista**
 
